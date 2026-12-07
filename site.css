@@ -1,0 +1,57 @@
+/*
+VOICE  calm, exact, newsroom — numbers first, no fuss
+IDEA   a newsstand rack: the day's covers stand in a row, the archive is the back-issue shelf
+PICTURE the real 4:5 card covers, large, in a scroll-snap rack under the wordmark
+COLOUR charcoal #18191B ground, soft white #ECECE8 ink, one account colour per item (sky / coral)
+TYPE   SUIT 800 for the wordmark-scale titles and numbers, Pretendard for everything else
+LAYOUT wordmark + line, then the rack edge to edge; accounts; dated shelf; about; footer
+*/
+@font-face{font-family:SUIT;src:url(fonts/SUIT-Variable.subset.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:Pretendard;src:url(fonts/Pretendard-Variable.subset.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:dark;--bg:#18191B;--bg2:#202124;--line:#2E3034;--ink:#ECECE8;--dim:#9C9DA2;--sky:#7DB8FF;--acc:var(--sky);
+--head:SUIT,Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;--body:Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(40px,6vw,88px)}
+h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.02em;line-height:1.12;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,3.6vw,44px)}
+h3{font-size:22px}
+p{margin:0 0 .8em}
+.dim{color:var(--dim)}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px;border-radius:6px}
+
+/* header */
+.top{position:sticky;top:0;z-index:20;background:rgba(24,25,27,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:60px}
+.top .brand img{height:24px;width:auto}
+.top nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;color:var(--dim);font-size:15px;padding:10px 12px;border-radius:8px}
+.top nav a:hover{color:var(--ink);background:var(--bg2)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);text-decoration:none;font-size:15px;font-weight:600;color:var(--ink)}
+.btn span{color:var(--dim);font-weight:400}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding-block:40px 56px;color:var(--dim);font-size:14px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-start}
+.foot img{height:20px;width:auto}
+.foot .cols{display:flex;flex-wrap:wrap;gap:8px 24px;margin-left:auto}
+.foot a{color:var(--ink);text-decoration:none}
+.foot a:hover{text-decoration:underline}
+.foot .fine{flex-basis:100%;margin:0;font-size:13px;line-height:1.6}
+
+/* long text pages */
+.doc{max-width:720px}
+.doc h1{font-size:clamp(32px,4vw,44px);margin-bottom:12px}
+.doc h2{font-size:22px;margin:36px 0 10px}
+.doc p,.doc li{color:#D6D6D2}
+.doc ul{padding-left:1.2em}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}

@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glanzine 글랜진</title>
+<meta name="description" content="글랜진(Glanzine)은 한국 마케팅·뷰티 업계 소식과 미국 주요 기업 실적을 숫자와 출처로 정리하는 카드뉴스 매거진이에요.">
+<meta property="og:title" content="Glanzine 글랜진 · 숫자로 읽는 브랜드 뉴스">
+<meta property="og:description" content="마케팅·뷰티·실적 소식을 평일 매일 카드뉴스로.">
+<meta property="og:image" content="logo/profile.png">
+<meta name="theme-color" content="#18191B">
+<link rel="icon" href="logo/symbol.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="logo/icon-180.jpg">
+<link rel="stylesheet" href="site.css">
+<style>
+/* hero */
+.hero{padding-block:clamp(36px,5vw,64px) 0}
+.mast{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:24px clamp(32px,5vw,72px);align-items:end}
+.hero h1{margin:0}
+.hero h1 img{width:clamp(220px,36vw,480px);height:auto}
+.hero .line{font-family:var(--head);font-weight:800;font-size:clamp(26px,3.2vw,40px);letter-spacing:-.02em;line-height:1.15;margin:clamp(14px,2vw,22px) 0 0}
+.hero .lede{max-width:40em;color:#CFCFCB;font-size:17px}
+.hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.upd{font-size:14px;color:var(--dim);margin-top:14px}
+
+.rnd{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.rnd:hover{border-color:var(--ink)}
+.rnd svg{width:18px;height:18px}
+
+/* tile */
+.tile{display:block;text-decoration:none;color:var(--ink)}
+.tile img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:10px;background:var(--bg2);box-shadow:0 14px 30px -18px #000;transition:transform .25s ease}
+.tile:hover img{transform:translateY(-4px)}
+.meta{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:var(--dim)}
+.who{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-weight:600}
+.who::before{content:"";width:0;height:0;border-top:9px solid var(--acc);border-left:9px solid transparent}
+.ttl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:4px;font-size:15px;line-height:1.45;font-weight:600}
+
+/* accounts */
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px;margin-bottom:clamp(24px,3vw,36px)}
+.sec-head p{margin:0;color:var(--dim);max-width:34em}
+.accs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.acc{position:relative;display:flex;flex-direction:column;background:var(--bg2);border-radius:14px;overflow:hidden}
+.acc::after{content:"";position:absolute;top:0;right:0;border-top:28px solid var(--acc);border-left:28px solid transparent}
+.acc-body{padding:24px 24px 20px;display:flex;flex-direction:column;flex:1}
+.acc-mark{width:56px;height:56px;border-radius:50%;margin-bottom:16px}
+.acc h3{font-size:24px}
+.acc-name{color:var(--acc);font-weight:600;font-size:14px;margin:6px 0 12px}
+.acc-sched{font-size:13px;color:var(--dim);margin-top:auto;padding-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acc-cover{display:block;margin:0 24px 24px}
+.acc-cover img{border-radius:8px;aspect-ratio:4/5;width:100%;height:auto;object-fit:cover;max-height:300px;object-position:top}
+
+/* archive */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--dim);font:600 15px var(--body);cursor:pointer}
+.chip span{font-weight:400;margin-left:2px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.day{margin-top:36px}
+.day h3{font-size:18px;color:var(--dim);font-weight:700;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:32px clamp(14px,2vw,24px);margin-top:28px}
+.day[hidden],.tile[hidden]{display:none}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.rules{display:grid;gap:22px;margin:0;padding:0;list-style:none}
+.rules h3{font-size:19px;margin-bottom:6px}
+.rules p{color:#CFCFCB;margin:0}
+.contact{margin-top:28px;padding:22px 24px;border-radius:14px;background:var(--bg2)}
+.contact p{margin:0 0 4px}
+.mail{font-family:var(--head);font-weight:800;font-size:clamp(20px,2.4vw,26px);text-decoration:none}
+.mail:hover{text-decoration:underline}
+
+/* viewer */
+dialog#viewer{margin:0;padding:0;border:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:#0E0F10;color:var(--ink)}
+.v-slides:focus{outline:none}
+dialog#viewer::backdrop{background:rgba(0,0,0,.7)}
+.v{display:grid;grid-template-columns:minmax(0,1fr) 380px;grid-template-rows:auto minmax(0,1fr);height:100%}
+.v-top{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:10px max(3vw,12px);border-bottom:1px solid var(--line)}
+.v-top .who{font-size:15px}
+.v-top .dim{font-size:14px}
+.v-top .rnd{margin-left:auto}
+.v-stage{position:relative;display:flex;flex-direction:column;justify-content:center;padding:16px 0;min-height:0}
+.v-slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%;min-height:0}
+.v-slides::-webkit-scrollbar{display:none}
+.v-slides figure{flex:0 0 100%;margin:0;scroll-snap-align:center;display:grid;place-items:center;min-height:0;padding:0 64px}
+.v-slides img,.v-slides video{max-height:calc(100dvh - 150px);max-width:100%;width:auto;height:auto;aspect-ratio:4/5;border-radius:8px;background:#000}
+.v-ctl{display:flex;justify-content:center;align-items:center;gap:14px;padding-top:12px;font-size:14px;color:var(--dim)}
+.v-side{border-left:1px solid var(--line);overflow-y:auto;padding:24px}
+.v-side h2{font-size:22px;margin-bottom:6px}
+.v-side .k{color:var(--dim);font-size:14px;margin-bottom:18px}
+.v-cap{white-space:pre-wrap;font-size:15px;line-height:1.7;color:#D6D6D2}
+
+@media(max-width:900px){
+ .accs{grid-template-columns:minmax(0,1fr)}
+ .acc{flex-direction:row}
+ .acc-cover{flex:0 0 34%;margin:24px 24px 24px 0}
+ .about,.mast{grid-template-columns:minmax(0,1fr)}
+ .v{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;overflow-y:auto}
+ .v-side{border-left:0;border-top:1px solid var(--line);overflow:visible}
+ .v-stage{padding:12px 0 4px;display:block;min-height:auto}
+ .v-slides{height:auto;min-height:auto}
+ .v-slides figure{padding:0 12px}
+ .v-slides img,.v-slides video{width:min(100%,calc((100dvh - 170px)*.8));max-height:none}
+}
+@media(max-width:600px){
+ .top nav a{padding:10px 8px;font-size:14px}
+ .top .brand img{height:20px}
+ .acc{flex-direction:column}
+ .acc-cover{display:none}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+ .ttl{font-size:14px}
+ .v-ctl .rnd{display:none}
+}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#top" aria-label="glanzine 처음으로"><img src="logo/wordmark.svg" alt="glanzine" width="88" height="24"></a>
+  <nav aria-label="사이트"><a href="#accounts">계정</a><a href="#archive">아카이브</a><a href="#about">소개</a></nav>
+</div></header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+   <div class="mast">
+    <div><h1><img src="logo/wordmark.svg" alt="glanzine 글랜진" width="560" height="155"></h1>
+    <p class="line">숫자로 읽는 브랜드 뉴스</p></div>
+    <div><p class="lede">글랜진은 한국 마케팅·뷰티 업계 소식과 미국 주요 기업의 실적을 한 장씩 넘겨 보는 카드뉴스로 만들어요. 모든 숫자에는 출처와 확인한 날짜를 달아요.</p>
+    <div class="cta"><a class="btn primary" href="#archive">카드뉴스 전체 보기</a><a class="btn" href="#accounts">계정 둘러보기</a></div>
+    <p class="upd">마지막 업데이트 12월 7일</p></div>
+   </div>
+  </div>
+  <style>
+/* A안 · rail: covers hang from a store rail; slide with spring physics, turn to face, lift off to read */
+.rail{--W:clamp(190px,21vw,270px);position:relative;margin-top:clamp(28px,4vw,48px);height:calc(var(--W) * 1.25 + 92px);perspective:1400px;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;outline:none}
+.rail.drag{cursor:grabbing}
+.rail-bar{position:absolute;left:0;right:0;top:22px;height:8px;border-radius:4px;background:linear-gradient(#5A5C61,#2C2E32 55%,#1F2023);box-shadow:0 1px 0 rgba(255,255,255,.12) inset,0 8px 18px -6px #000}
+.rail-bar::before,.rail-bar::after{content:"";position:absolute;top:-14px;width:10px;height:36px;border-radius:3px;background:#2C2E32;box-shadow:0 1px 0 rgba(255,255,255,.08) inset}
+.rail-bar::before{left:max(2vw,8px)}.rail-bar::after{right:max(2vw,8px)}
+.hang{position:absolute;top:14px;left:0;width:var(--W);display:block;transform-origin:50% 0;will-change:transform;text-decoration:none;color:var(--ink);transform-style:preserve-3d;-webkit-tap-highlight-color:transparent}
+.hang:focus-visible{outline:none}
+.hang:focus-visible img{outline:2px solid var(--sky);outline-offset:4px}
+.hook{display:block;width:34px;height:44px;margin:0 auto -6px;overflow:visible}
+.hook path{fill:none;stroke:#A9AAAF;stroke-width:3;stroke-linecap:round}
+.clip{display:block;position:relative;width:62%;height:12px;margin:0 auto;border-radius:3px 3px 1px 1px;background:linear-gradient(#4A4C51,#2A2C30);box-shadow:0 1px 0 rgba(255,255,255,.15) inset}
+.clip::after{content:"";position:absolute;right:6px;top:3px;border-top:6px solid var(--acc);border-left:6px solid transparent}
+.hang .face{position:relative;display:block;transform-origin:50% 0;transition:transform .45s cubic-bezier(.2,.8,.2,1),filter .45s,box-shadow .45s}
+.hang img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:4px;box-shadow:0 26px 40px -22px #000;pointer-events:none;-webkit-user-drag:none}
+.hang.on img{box-shadow:0 30px 60px -24px #000,0 0 0 1px rgba(255,255,255,.06)}
+.hang.up .face{transform:translateY(-26px) scale(1.03)!important}
+.rail-cap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px 24px;padding-top:10px;min-height:96px}
+.rail-cap .meta{margin:0}
+.rail-cap h3{font-size:clamp(20px,2.2vw,26px);margin-top:6px}
+.rail-cap .row{display:flex;gap:8px;align-items:center}
+.rail-hint{font-size:13px;color:var(--dim);margin:6px 0 0}
+@media(max-width:600px){.rail{--W:min(52vw,220px)}.rail-cap{grid-template-columns:minmax(0,1fr)}.rail-cap .row .rnd{display:none}}
+</style>
+<div class="rail" id="rail" tabindex="0" role="group" aria-roledescription="옷걸이 레일" aria-label="최신 카드뉴스. 좌우 화살표로 고르고 Enter로 열어요.">
+  <div class="rail-bar" aria-hidden="true"></div>
+</div>
+<div class="wrap">
+  <div class="rail-cap" aria-live="polite">
+    <div><span class="meta" id="rcMeta"></span><h3 id="rcTitle"></h3><p class="rail-hint">끌어서 밀어 보고, 고른 카드를 누르면 레일에서 꺼내 모든 장을 볼 수 있어요.</p></div>
+    <div class="row">
+      <button class="rnd" type="button" id="rcPrev" aria-label="이전 카드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="rnd" type="button" id="rcNext" aria-label="다음 카드"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="btn primary" type="button" id="rcOpen">넘겨 보기</button>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<section class="band" id="accounts"><div class="wrap">
+  <div class="sec-head"><h2>계정</h2><p>분야마다 계정을 따로 운영해요. 같은 틀, 같은 원칙으로 평일마다 한 편씩 올려요.</p></div>
+  <div class="accs"><article class="acc" style="--acc:#7DB8FF" lang="ko"><div class="acc-body"><img class="acc-mark" src="logo/symbol-glanzine.png" alt="" width="56" height="56"><h3>@glanzine</h3><p class="acc-name">글랜진 | 마케팅인사이트</p><p>한국 마케팅 뉴스를 숫자로 읽어요. 캠페인·팝업·콜라보가 만든 조회수, 판매량, 방문객을 출처와 함께 정리해요.</p><p class="acc-sched">평일 매일 · 지금까지 2편</p><div class="links"><a class="btn" href="https://www.instagram.com/glanzine/" rel="noopener">Instagram<span>@glanzine</span></a><a class="btn" href="https://www.threads.com/@glanzine" rel="noopener">Threads<span>@glanzine</span></a></div></div><a class="acc-cover" href="#p-2026-12-07-glanzine" data-id="p-2026-12-07-glanzine"><img src="sets/2026-12-07/glanzine/cover-540.jpg" alt="아이돌 &#x27;엄마 반찬&#x27; 도시락 한 달 만에 100만 개" loading="lazy" width="540" height="675"></a></article><article class="acc" style="--acc:#FF6B5B" lang="ko"><div class="acc-body"><img class="acc-mark" src="logo/symbol-beauty.png" alt="" width="56" height="56"><h3>@glanzine.beauty</h3><p class="acc-name">글랜진 | 뷰티인사이트</p><p>숫자로 읽는 뷰티 시장. D2C 브랜드의 랭킹, 실적, 채널, 신제품을 업계 실무자 눈높이로 정리해요.</p><p class="acc-sched">평일 매일 · 지금까지 4편</p><div class="links"><a class="btn" href="https://www.instagram.com/glanzine.beauty/" rel="noopener">Instagram<span>@glanzine.beauty</span></a></div></div><a class="acc-cover" href="#p-2026-12-07-beauty" data-id="p-2026-12-07-beauty"><img src="sets/2026-12-07/beauty/cover-540.jpg" alt="조선미녀 회사, 브랜드 모아 상장 문 두드렸다" loading="lazy" width="540" height="675"></a></article><article class="acc" style="--acc:#7DB8FF" lang="en"><div class="acc-body"><img class="acc-mark" src="logo/symbol-earnings.png" alt="" width="56" height="56"><h3>@glanzine.earnings</h3><p class="acc-name">glanzine earnings</p><p>Big Tech and beyond: earnings in one chart. Quarterly results from major US companies, read straight from the income statement.</p><p class="acc-sched">Weekdays · 지금까지 4편</p><div class="links"><a class="btn" href="https://www.instagram.com/glanzine.earnings/" rel="noopener">Instagram<span>@glanzine.earnings</span></a><a class="btn" href="https://x.com/glanzine_earns" rel="noopener">X<span>@glanzine_earns</span></a></div></div><a class="acc-cover" href="#p-2026-12-07-earnings" data-id="p-2026-12-07-earnings"><img src="sets/2026-12-07/earnings/cover-540.jpg" alt="Sales up 42%. Operating profit nearly doubled." loading="lazy" width="540" height="675"></a></article></div>
+</div></section>
+
+<section class="band" id="archive" style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>아카이브</h2><p>지금까지 올린 카드뉴스예요. 표지를 누르면 모든 장과 본문을 볼 수 있어요.</p></div>
+  <div class="chips" role="group" aria-label="계정별 보기"><button class="chip" aria-pressed="true" data-f="all">전체 <span>10</span></button><button class="chip" aria-pressed="false" data-f="glanzine" style="--acc:#7DB8FF">마케팅 <span>2</span></button><button class="chip" aria-pressed="false" data-f="beauty" style="--acc:#FF6B5B">뷰티 <span>4</span></button><button class="chip" aria-pressed="false" data-f="earnings" style="--acc:#7DB8FF">Earnings <span>4</span></button></div>
+  <div id="shelf"><div class="grid"><a class="tile" href="#p-2026-12-07-glanzine" data-id="p-2026-12-07-glanzine" data-acc="glanzine" style="--acc:#7DB8FF"><img src="sets/2026-12-07/glanzine/cover-540.jpg" alt="아이돌 &#x27;엄마 반찬&#x27; 도시락 한 달 만에 100만 개" loading="lazy" width="540" height="675"><span class="meta"><span class="who">마케팅</span><span class="when">12월 7일 · The Case</span></span><span class="ttl">아이돌 &#x27;엄마 반찬&#x27; 도시락 한 달 만에 100만 개</span></a><a class="tile" href="#p-2026-12-07-beauty" data-id="p-2026-12-07-beauty" data-acc="beauty" style="--acc:#FF6B5B"><img src="sets/2026-12-07/beauty/cover-540.jpg" alt="조선미녀 회사, 브랜드 모아 상장 문 두드렸다" loading="lazy" width="540" height="675"><span class="meta"><span class="who">뷰티</span><span class="when">12월 7일 · Deep Dive</span></span><span class="ttl">조선미녀 회사, 브랜드 모아 상장 문 두드렸다</span></a><a class="tile" href="#p-2026-12-07-earnings" data-id="p-2026-12-07-earnings" data-acc="earnings" style="--acc:#7DB8FF"><img src="sets/2026-12-07/earnings/cover-540.jpg" alt="Sales up 42%. Operating profit nearly doubled." loading="lazy" width="540" height="675"><span class="meta"><span class="who">Earnings</span><span class="when">12월 7일 · Earnings</span></span><span class="ttl">Sales up 42%. Operating profit nearly doubled.</span></a><a class="tile" href="#p-2026-12-06-beauty" data-id="p-2026-12-06-beauty" data-acc="beauty" style="--acc:#FF6B5B"><img src="sets/2026-12-06/beauty/cover-540.jpg" alt="아마존 뷰티 톱10 중 9개가 한국 제품" loading="lazy" width="540" height="675"><span class="meta"><span class="who">뷰티</span><span class="when">12월 6일 · Ranking</span></span><span class="ttl">아마존 뷰티 톱10 중 9개가 한국 제품</span></a><a class="tile" href="#p-2026-12-04-glanzine" data-id="p-2026-12-04-glanzine" data-acc="glanzine" style="--acc:#7DB8FF"><img src="sets/2026-12-04/glanzine/cover-540.jpg" alt="월요일 커피 주문이 78% 늘었다" loading="lazy" width="540" height="675"><span class="meta"><span class="who">마케팅</span><span class="when">12월 4일 · Weekly 5</span></span><span class="ttl">월요일 커피 주문이 78% 늘었다</span></a><a class="tile" href="#p-2026-12-04-earnings" data-id="p-2026-12-04-earnings" data-acc="earnings" style="--acc:#7DB8FF"><img src="sets/2026-12-04/earnings/cover-540.jpg" alt="Sales up 5%. Operating profit up 16%." loading="lazy" width="540" height="675"><span class="meta"><span class="who">Earnings</span><span class="when">12월 4일 · Earnings</span></span><span class="ttl">Sales up 5%. Operating profit up 16%.</span></a><a class="tile" href="#p-2026-12-03-beauty" data-id="p-2026-12-03-beauty" data-acc="beauty" style="--acc:#FF6B5B"><img src="sets/2026-12-03/beauty/cover-540.jpg" alt="메디큐브가 틱톡샵 2위 브랜드를 샀다" loading="lazy" width="540" height="675"><span class="meta"><span class="who">뷰티</span><span class="when">12월 3일 · The Deal</span></span><span class="ttl">메디큐브가 틱톡샵 2위 브랜드를 샀다</span></a><a class="tile" href="#p-2026-12-03-earnings" data-id="p-2026-12-03-earnings" data-acc="earnings" style="--acc:#7DB8FF"><img src="sets/2026-12-03/earnings/cover-540.jpg" alt="Record quarter. Then a $43.9B deal." loading="lazy" width="540" height="675"><span class="meta"><span class="who">Earnings</span><span class="when">12월 3일 · Earnings</span></span><span class="ttl">Record quarter. Then a $43.9B deal.</span></a><a class="tile" href="#p-2026-12-02-beauty" data-id="p-2026-12-02-beauty" data-acc="beauty" style="--acc:#FF6B5B"><img src="sets/2026-12-02/beauty/cover-540.jpg" alt="올해 올리브영에서 가장 많이 팔린 건?" loading="lazy" width="540" height="675"><span class="meta"><span class="who">뷰티</span><span class="when">12월 2일 · Ranking</span></span><span class="ttl">올해 올리브영에서 가장 많이 팔린 건?</span></a><a class="tile" href="#p-2026-12-02-earnings" data-id="p-2026-12-02-earnings" data-acc="earnings" style="--acc:#7DB8FF"><img src="sets/2026-12-02/earnings/cover-540.jpg" alt="NVIDIA doubled again. Where did it go?" loading="lazy" width="540" height="675"><span class="meta"><span class="who">Earnings</span><span class="when">12월 2일 · Earnings</span></span><span class="ttl">NVIDIA doubled again. Where did it go?</span></a></div></div>
+</div></section>
+
+<section class="band" id="about" style="background:var(--bg2)"><div class="wrap about">
+  <div>
+    <h2>글랜진은 이렇게 만들어요</h2>
+    <p class="dim" style="margin-top:14px">Glanzine은 Glance(한눈에 보기)와 Zine(잡지)을 합친 이름이에요. 길게 읽지 않아도 핵심 숫자가 보이는 매거진을 지향해요.</p>
+    <div class="contact">
+      <p class="dim">제보·협업·사진 사용 문의</p>
+      <a class="mail" href="mailto:glanzinemag@gmail.com">glanzinemag@gmail.com</a>
+    </div>
+  </div>
+  <ul class="rules">
+    <li><h3>숫자와 출처를 함께</h3><p>판매량, 조회수, 매출처럼 확인할 수 있는 숫자를 중심에 두고, 장마다 출처와 날짜를 적어요.</p></li>
+    <li><h3>공식 자료가 먼저</h3><p>기업 발표, 공시, IR 자료, 공식 몰과 공식 채널을 먼저 봐요. 사진과 영상의 권리는 각 기업과 브랜드에 있고, 보도 목적으로 출처와 함께 써요.</p></li>
+    <li><h3>광고는 싣지 않아요</h3><p>유료 협업 홍보물은 다루지 않아요. 고쳐야 할 내용이나 내려야 할 사진이 있으면 메일로 알려 주세요. 확인하는 대로 바로 반영해요.</p></li>
+    <li><h3>매일 아침 새로</h3><p>평일 새벽에 소식을 모아 아침에 검토하고, 확인을 마친 편만 올려요.</p></li>
+  </ul>
+</div></section>
+</main>
+
+<footer class="foot"><div class="wrap">
+  <img src="logo/wordmark.svg" alt="glanzine" width="72" height="20">
+  <div class="cols"><a href="#accounts">계정</a><a href="#archive">아카이브</a><a href="privacy.html">개인정보처리방침</a><a href="mailto:glanzinemag@gmail.com">glanzinemag@gmail.com</a></div>
+  <p class="fine">© 2026 Glanzine. 카드뉴스 속 사진·영상·상표의 권리는 각 소유자에게 있어요. Glanzine Earnings content is for information only and is not investment advice.</p>
+</div></footer>
+
+<dialog id="viewer" aria-label="카드뉴스 보기">
+  <div class="v">
+    <div class="v-top"><span class="who" id="vWho"></span><span class="dim" id="vWhen"></span>
+      <button class="rnd" type="button" id="vClose" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="v-stage">
+      <div class="v-slides" id="vSlides" tabindex="0" aria-label="장 넘기기"></div>
+      <div class="v-ctl">
+        <button class="rnd" type="button" id="vPrev" aria-label="이전 장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <span id="vCount" aria-live="polite"></span>
+        <button class="rnd" type="button" id="vNext" aria-label="다음 장"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <aside class="v-side"><h2 id="vTitle"></h2><p class="k" id="vKick"></p><div class="v-cap" id="vCap"></div></aside>
+  </div>
+</dialog>
+
+<script id="data" type="application/json">{"accounts": {"glanzine": {"label": "마케팅", "handle": "@glanzine", "name": "글랜진 | 마케팅인사이트", "lang": "ko", "accent": "#7DB8FF", "logo_dir": "glanzine", "about": "한국 마케팅 뉴스를 숫자로 읽어요. 캠페인·팝업·콜라보가 만든 조회수, 판매량, 방문객을 출처와 함께 정리해요.", "schedule": "평일 매일", "links": [{"name": "Instagram", "handle": "@glanzine", "url": "https://www.instagram.com/glanzine/"}, {"name": "Threads", "handle": "@glanzine", "url": "https://www.threads.com/@glanzine"}]}, "beauty": {"label": "뷰티", "handle": "@glanzine.beauty", "name": "글랜진 | 뷰티인사이트", "lang": "ko", "accent": "#FF6B5B", "logo_dir": "beauty", "about": "숫자로 읽는 뷰티 시장. D2C 브랜드의 랭킹, 실적, 채널, 신제품을 업계 실무자 눈높이로 정리해요.", "schedule": "평일 매일", "links": [{"name": "Instagram", "handle": "@glanzine.beauty", "url": "https://www.instagram.com/glanzine.beauty/"}]}, "earnings": {"label": "Earnings", "handle": "@glanzine.earnings", "name": "glanzine earnings", "lang": "en", "accent": "#7DB8FF", "logo_dir": "glanzine", "about": "Big Tech and beyond: earnings in one chart. Quarterly results from major US companies, read straight from the income statement.", "schedule": "Weekdays", "links": [{"name": "Instagram", "handle": "@glanzine.earnings", "url": "https://www.instagram.com/glanzine.earnings/"}, {"name": "X", "handle": "@glanzine_earns", "url": "https://x.com/glanzine_earns"}]}}, "sets": [{"id": "p-2026-12-07-glanzine", "date": "2026-12-07", "account": "glanzine", "series": "The Case", "title": "아이돌 '엄마 반찬' 도시락 한 달 만에 100만 개", "kicker": "CU · 리센느 원이 도시락", "caption": "아이돌 엄마 반찬 도시락이 한 달 만에 100만 개 팔렸어요. 매출은 약 60억 원이에요.\n\n📍 어떻게 팔았을까?\nCU는 리센느 원이 도시락을 11월 10일 포켓CU 앱에서 먼저 팔았어요. 첫날 6.5만 개, 보통 인기 도시락의 3배였죠. 앱 일평균 사용자도 1년 전보다 63% 늘었어요.\n\n📍 매장에서는?\n최근 1주 도시락 판매 1·2위가 모두 원이 도시락(16만·10만 개)이었어요.\n\n📍 도시락 전에는?\n멤버 취향을 담은 협업 빵 5종이 두 달 만에 350만 개 팔렸고, 캐릭터 굿즈 27종도 전국 110여 곳으로 넓혔어요.\n\n여러분 브랜드라면 팬덤을 어디로 데려가겠어요?\n\n출처: BGF리테일 발표 (이코노믹리뷰 2026.12.6, 지디넷코리아 2026.11.16, 서울신문 2026.10.5)\n\n#마케팅뉴스 #CU #리센느 #편의점도시락 #글랜진", "cover": "sets/2026-12-07/glanzine/cover-540.jpg", "slides": [{"img": "sets/2026-12-07/glanzine/01.jpg"}, {"img": "sets/2026-12-07/glanzine/02.jpg", "video": "sets/2026-12-07/glanzine/02.mp4"}, {"img": "sets/2026-12-07/glanzine/03.jpg"}, {"img": "sets/2026-12-07/glanzine/04.jpg"}, {"img": "sets/2026-12-07/glanzine/05.jpg"}, {"img": "sets/2026-12-07/glanzine/06.jpg"}, {"img": "sets/2026-12-07/glanzine/07.jpg"}]}, {"id": "p-2026-12-07-beauty", "date": "2026-12-07", "account": "beauty", "series": "Deep Dive", "title": "조선미녀 회사, 브랜드 모아 상장 문 두드렸다", "kicker": "IR] 구다이글로벌 · 코스피 상장 도전", "caption": "조선미녀를 운영하는 구다이글로벌이 코스피 상장예비심사를 청구했어요(11/13).\n\n📍 어떤 회사\n조선미녀·티르티르·라운드랩·스킨1004·스킨푸드를 가진, 브랜드를 사서 키우는 회사예요.\n\n📍 숫자\n작년 매출 1조4,718억 원(1년 새 약 4배), 영업이익 2,734억 원. 브랜드 인수에 현금 8,446억 원을 썼어요.\n\n📍 브랜드별 성적은 엇갈려요\n라운드랩 매출 +23.1%, 영업이익률 37.3%. 티르티르는 매출이 늘었지만 광고비·수수료·물류비가 커지며 영업이익이 391억에서 25억 원으로 줄었어요.\n\n📍 D2C 업계에 주는 의미\n잘 큰 브랜드는 팔리고, 인수 뒤엔 이익률이 몸값을 정해요. 심사 결과는 해를 넘길 전망이에요.\n\n여러분이라면 브랜드를 키워 팔까요, 직접 상장까지 갈까요?\n\n출처: 머니투데이방송(11.13), 머니투데이(12.7), 더팩트(8.3·11.16)\n\n#조선미녀 #구다이글로벌 #티르티르 #라운드랩 #글랜진", "cover": "sets/2026-12-07/beauty/cover-540.jpg", "slides": [{"img": "sets/2026-12-07/beauty/01.jpg"}, {"img": "sets/2026-12-07/beauty/02.jpg"}, {"img": "sets/2026-12-07/beauty/03.jpg", "video": "sets/2026-12-07/beauty/03.mp4"}, {"img": "sets/2026-12-07/beauty/04.jpg"}, {"img": "sets/2026-12-07/beauty/05.jpg"}, {"img": "sets/2026-12-07/beauty/06.jpg", "video": "sets/2026-12-07/beauty/06.mp4"}, {"img": "sets/2026-12-07/beauty/07.jpg"}, {"img": "sets/2026-12-07/beauty/08.jpg"}, {"img": "sets/2026-12-07/beauty/09.jpg"}]}, {"id": "p-2026-12-07-earnings", "date": "2026-12-07", "account": "earnings", "series": "Earnings", "title": "Sales up 42%. Operating profit nearly doubled.", "kicker": "Analog Devices · Q4 FY26", "caption": "Analog Devices sales grew 42%. Operating profit nearly doubled.\n\nWho is ADI? It makes chips that measure the real world (sound, heat, motion, power) and turn it into data. Half its sales go to factories, a quarter to cars.\n\nQ4 FY26 revenue was $4.37B (+42%). Operating income was $1.87B (+98%) and the operating margin rose to 42.7% from 30.7%. Communications, which includes data center networking, grew 81%.\n\nThe CEO says over two-thirds of FY26 growth came from non-AI markets. Next quarter's guide: about $4.4B.\n\nWhich market do you think keeps growing in 2027: factories, cars or data centers?\n\nSource: ADI Q4 FY26 release on SEC EDGAR, Nov 24, 2026. Not investment advice.\n\n#AnalogDevices #ADI #semiconductors #earnings #glanzine", "cover": "sets/2026-12-07/earnings/cover-540.jpg", "slides": [{"img": "sets/2026-12-07/earnings/01.jpg"}, {"img": "sets/2026-12-07/earnings/02.jpg", "video": "sets/2026-12-07/earnings/02.mp4"}, {"img": "sets/2026-12-07/earnings/03.jpg"}, {"img": "sets/2026-12-07/earnings/04.jpg"}, {"img": "sets/2026-12-07/earnings/05.jpg"}, {"img": "sets/2026-12-07/earnings/06.jpg", "video": "sets/2026-12-07/earnings/06.mp4"}, {"img": "sets/2026-12-07/earnings/07.jpg"}, {"img": "sets/2026-12-07/earnings/08.jpg"}]}, {"id": "p-2026-12-06-beauty", "date": "2026-12-06", "account": "beauty", "series": "Ranking", "title": "아마존 뷰티 톱10 중 9개가 한국 제품", "kicker": "美 아마존 · 블랙프라이데이", "caption": "미국 아마존 블랙프라이데이 뷰티 순위 톱10 중 9개가 한국 제품이었어요. 작년엔 5개였어요.\n\n📍 얼마나 늘었나\n톱100 안 한국 제품은 21개에서 33개로, 브랜드는 10곳에서 16곳으로 늘었어요.\n\n📍 누가 많이 올렸나\n행사 7일째 스킨케어 100위 안에 메디큐브 15개, 아누아 7개, 바이오던스·코스알엑스·라네즈가 2개씩 들었어요. 메디큐브의 미국 아마존 하루 평균 판매액은 작년 행사보다 112% 늘었어요(정글스카우트 추정).\n\n📍 D2C 업계에 주는 의미\n미국 소비자가 한국 화장품에 쓰는 돈의 44%가 아마존에서 나와요. 유럽 아마존 톱100에서도 20% 이상이 한국 제품이에요. 판로 1순위는 아마존, 다음은 미국 매장이에요.\n\n여러분 브랜드는 올해 블프 어땠나요?\n\n출처: 한국경제(11.30, 상상인증권), 마켓잉크(12.4), 직썰(12.5)\n\n#아마존 #블랙프라이데이 #메디큐브 #아누아 #글랜진", "cover": "sets/2026-12-06/beauty/cover-540.jpg", "slides": [{"img": "sets/2026-12-06/beauty/01.jpg"}, {"img": "sets/2026-12-06/beauty/02.jpg"}, {"img": "sets/2026-12-06/beauty/03.jpg"}, {"img": "sets/2026-12-06/beauty/04.jpg", "video": "sets/2026-12-06/beauty/04.mp4"}, {"img": "sets/2026-12-06/beauty/05.jpg", "video": "sets/2026-12-06/beauty/05.mp4"}, {"img": "sets/2026-12-06/beauty/06.jpg", "video": "sets/2026-12-06/beauty/06.mp4"}, {"img": "sets/2026-12-06/beauty/07.jpg"}, {"img": "sets/2026-12-06/beauty/08.jpg"}, {"img": "sets/2026-12-06/beauty/09.jpg"}]}, {"id": "p-2026-12-04-glanzine", "date": "2026-12-04", "account": "glanzine", "series": "Weekly 5", "title": "월요일 커피 주문이 78% 늘었다", "kicker": "Weekly 5 · 12월 첫째 주", "caption": "월요일 커피 주문이 78% 늘었어요. 이번 주 마케팅 뉴스 5개를 숫자로 모았습니다.\n\n📍 커피 한 잔이 왜 더 팔렸을까?\n스타벅스 '마이 스타 커피'는 월요일 '오늘의 커피' 주문 수만큼 커피를 이웃에게 전해요. 월요일 주문이 평균 2.3만 잔에서 4.1만 잔이 됐죠.\n\n📍 동네 몰에 1년 800만 명?\n스타필드 빌리지 운정은 개장 1년 만에 파주 인구의 15배가 다녀갔고, 방문객 75%가 아이 있는 가정이었어요.\n\n📍 그리고 셋 더\nCJ제일제당은 무신사 스탠다드와 스팸 티셔츠(디자인 30종)를, 삼립은 거리 호빵 캠페인으로 첫날 1,500명을, W컨셉은 도쿄 시부야에 88개 브랜드 팝업을 열었어요.\n\n여러분이 뽑는 이번 주 1위는 무엇인가요?\n\n출처: 스타벅스 코리아·신세계프라퍼티·CJ제일제당·삼립·W컨셉 발표 (인사이트, 파이낸셜뉴스, 인사이트코리아, 푸드투데이, 더구루, 2026.12.1~3)\n영상: 스타벅스 코리아 공식 유튜브 727스튜디오\n\n#마케팅뉴스 #스타벅스 #스타필드빌리지운정 #팝업스토어 #글랜진", "cover": "sets/2026-12-04/glanzine/cover-540.jpg", "slides": [{"img": "sets/2026-12-04/glanzine/01.jpg"}, {"img": "sets/2026-12-04/glanzine/02.jpg", "video": "sets/2026-12-04/glanzine/02.mp4"}, {"img": "sets/2026-12-04/glanzine/03.jpg"}, {"img": "sets/2026-12-04/glanzine/04.jpg"}, {"img": "sets/2026-12-04/glanzine/05.jpg"}, {"img": "sets/2026-12-04/glanzine/06.jpg"}, {"img": "sets/2026-12-04/glanzine/07.jpg"}, {"img": "sets/2026-12-04/glanzine/08.jpg"}]}, {"id": "p-2026-12-04-earnings", "date": "2026-12-04", "account": "earnings", "series": "Earnings", "title": "Sales up 5%. Operating profit up 16%.", "kicker": "Walmart · Q3 FY27", "caption": "Walmart sales grew 5%. Operating profit grew 16%.\n\nQ3 FY27 revenue was $188.8B (+5.2%). The faster lines: global eCommerce +17% (U.S. +23%), advertising +25% (U.S. +37%) and membership fees +17%. Sam's Club was the fastest-growing segment at +10%.\n\nThe catch: net income fell 19.5% to $4.9B, because last year's quarter had a $2.1B investment gain. Adjusted operating income rose 5.5% in constant currency.\n\nWalmart raised its FY27 outlook for the second time: adjusted EPS $2.84 to $2.89.\n\nIs Walmart now an ad company that sells groceries?\n\nSource: Walmart Q3 FY27 release on SEC EDGAR, Nov 19, 2026. Not investment advice.\n\n#Walmart #WMT #retailmedia #earnings #glanzine", "cover": "sets/2026-12-04/earnings/cover-540.jpg", "slides": [{"img": "sets/2026-12-04/earnings/01.jpg"}, {"img": "sets/2026-12-04/earnings/02.jpg"}, {"img": "sets/2026-12-04/earnings/03.jpg"}, {"img": "sets/2026-12-04/earnings/04.jpg"}, {"img": "sets/2026-12-04/earnings/05.jpg"}, {"img": "sets/2026-12-04/earnings/06.jpg"}, {"img": "sets/2026-12-04/earnings/07.jpg"}, {"img": "sets/2026-12-04/earnings/08.jpg"}]}, {"id": "p-2026-12-03-beauty", "date": "2026-12-03", "account": "beauty", "series": "The Deal", "title": "메디큐브가 틱톡샵 2위 브랜드를 샀다", "kicker": "메디큐브 · 닥터멜락신", "caption": "메디큐브 회사가 미국 틱톡샵 뷰티 2위 브랜드를 샀어요. 메디큐브를 만든 에이피알이 닥터멜락신(운영사 브랜드501) 지분 87.3%를 약 3,900억 원에 사고, 12월 31일에 마무리돼요.\n\n📍 닥터멜락신은 어떤 브랜드?\n올 상반기 미국 틱톡샵 뷰티 브랜드 매출 2위예요. 칼슘 멀티밤은 틱톡샵 상품 페이지에 누적 767만 개 넘게 팔린 것으로 표시돼 있어요(12월 3일 확인).\n\n📍 왜 샀을까?\n에이피알 매출의 91%가 메디큐브 한 브랜드에서 나와요. 이미 팔리는 브랜드를 사서 두 번째 기둥을 세우는 거예요.\n\n📍 D2C 업계에 주는 의미\n틱톡샵 판매 실적만으로 브랜드 몸값이 만들어지는 시대예요. 다음 무대는 아마존과 오프라인이에요.\n\n여러분 브랜드의 두 번째 채널은 어디인가요?\n\n출처: 한국경제(11.26), 와우테일(12.1), 닥터멜락신 공식 틱톡샵 상품 페이지(12.3 확인)\n\n#에이피알 #메디큐브 #닥터멜락신 #틱톡샵 #글랜진", "cover": "sets/2026-12-03/beauty/cover-540.jpg", "slides": [{"img": "sets/2026-12-03/beauty/01.jpg"}, {"img": "sets/2026-12-03/beauty/02.jpg"}, {"img": "sets/2026-12-03/beauty/03.jpg", "video": "sets/2026-12-03/beauty/03.mp4"}, {"img": "sets/2026-12-03/beauty/04.jpg", "video": "sets/2026-12-03/beauty/04.mp4"}, {"img": "sets/2026-12-03/beauty/05.jpg"}, {"img": "sets/2026-12-03/beauty/06.jpg"}]}, {"id": "p-2026-12-03-earnings", "date": "2026-12-03", "account": "earnings", "series": "Earnings", "title": "Record quarter. Then a $43.9B deal.", "kicker": "Earnings · CrowdStrike", "caption": "CrowdStrike posted its best quarter ever and, the same day, agreed to buy Zscaler for about $43.9B in stock.\n\nThe quarter: revenue $1.58B (+28%), a record $419M of net new ARR (+58%), ending ARR $6.26B. On a GAAP basis, operating expenses ate all of gross profit (operating loss $0.8M), but free cash flow hit a record $474M because $372M of costs were stock-based pay.\n\nThe deal: Zscaler holders get 1.135 CrowdStrike shares per share, no cash. Combined ARR starts above $10B. Jay Chaudhry keeps running Zscaler. Close is expected in the second half of CrowdStrike’s FY28.\n\nWould you rather own the buyer or the target here?\n\nSource: CrowdStrike Q3 FY2027 release and deal filings on SEC EDGAR, Nov 23, 2026. Not investment advice.\n\n#CrowdStrike #CRWD #Zscaler #earnings #glanzine", "cover": "sets/2026-12-03/earnings/cover-540.jpg", "slides": [{"img": "sets/2026-12-03/earnings/01.jpg"}, {"img": "sets/2026-12-03/earnings/02.jpg"}, {"img": "sets/2026-12-03/earnings/03.jpg"}, {"img": "sets/2026-12-03/earnings/04.jpg"}, {"img": "sets/2026-12-03/earnings/05.jpg"}, {"img": "sets/2026-12-03/earnings/06.jpg"}, {"img": "sets/2026-12-03/earnings/07.jpg"}, {"img": "sets/2026-12-03/earnings/08.jpg"}]}, {"id": "p-2026-12-02-beauty", "date": "2026-12-02", "account": "beauty", "series": "Ranking", "title": "올해 올리브영에서 가장 많이 팔린 건?", "kicker": "Ranking · 올리브영 어워즈", "caption": "2026 올리브영 어워즈 결과가 나왔어요. 올리브영 구매 데이터로 12개 대분류, 32개 부문에서 95개 제품을 뽑았는데요.\n\n스킨케어 7개 부문 1위 중 6개를 인디 브랜드에서 시작한 D2C 브랜드가 가져갔어요. 에센스·세럼은 1~3위가 모두 히알루론산 제품이었고, 토리든 다이브인 세럼은 6년 연속 수상이죠.\n\n토리든은 MD's Pick까지 4관왕, 아누아는 글로벌 부문까지 3관왕이에요. 아누아 PDRN 라인은 올리브영에서 매출이 184% 늘었다고 밝혔어요.\n\n여러분 파우치에 있는 제품도 있나요?\n\n출처: 시장경제신문, 싱글리스트, 한국섬유신문, PAP Magazine\n\n#올리브영어워즈 #토리든 #아누아 #올리브영 #글랜진", "cover": "sets/2026-12-02/beauty/cover-540.jpg", "slides": [{"img": "sets/2026-12-02/beauty/01.jpg"}, {"img": "sets/2026-12-02/beauty/02.jpg"}, {"img": "sets/2026-12-02/beauty/03.jpg"}, {"img": "sets/2026-12-02/beauty/04.jpg"}, {"img": "sets/2026-12-02/beauty/05.jpg"}, {"img": "sets/2026-12-02/beauty/06.jpg"}, {"img": "sets/2026-12-02/beauty/07.jpg"}, {"img": "sets/2026-12-02/beauty/08.jpg"}]}, {"id": "p-2026-12-02-earnings", "date": "2026-12-02", "account": "earnings", "series": "Earnings", "title": "NVIDIA doubled again. Where did it go?", "kicker": "Earnings · NVIDIA", "caption": "NVIDIA just posted $115.8B in quarterly revenue, up 103% from a year ago, and kept $65.3B of it as net income.\n\nData Center brought in $107.6B, or 93% of sales. Gross margin was 74.8%. For next quarter NVIDIA guides to $130B (±3%), with an extra week and no China data center compute revenue assumed.\n\nCFO Colette Kress presented the quarter as interim CEO. Jensen Huang was reinstated as CEO on Nov 23.\n\nSwipe for the full income statement as a Sankey chart.\n\nSource: NVIDIA Q3 FY2027 press release, Nov 17, 2026. GAAP figures, rounded. Not investment advice.\n\n#NVIDIA #NVDA #earnings #Nasdaq #AI", "cover": "sets/2026-12-02/earnings/cover-540.jpg", "slides": [{"img": "sets/2026-12-02/earnings/01.jpg"}, {"img": "sets/2026-12-02/earnings/02.jpg"}, {"img": "sets/2026-12-02/earnings/03.jpg"}, {"img": "sets/2026-12-02/earnings/04.jpg"}, {"img": "sets/2026-12-02/earnings/05.jpg"}, {"img": "sets/2026-12-02/earnings/06.jpg"}, {"img": "sets/2026-12-02/earnings/07.jpg"}, {"img": "sets/2026-12-02/earnings/08.jpg"}]}]}</script>
+<script>
+{
+const D = JSON.parse(document.getElementById('data').textContent) || {accounts:{}, sets:[]};
+const byId = Object.fromEntries(D.sets.map(s => [s.id, s]));
+const $ = id => document.getElementById(id);
+const kd = d => { const [y,m,dd] = d.split('-'); return `${+m}월 ${+dd}일`; };
+
+
+// filters
+const chips = [...document.querySelectorAll('.chip')];
+chips.forEach(c => c.addEventListener('click', () => {
+  const f = c.dataset.f;
+  chips.forEach(x => x.setAttribute('aria-pressed', String(x === c)));
+  document.querySelectorAll('#shelf .tile').forEach(t => { t.hidden = f !== 'all' && t.dataset.acc !== f; });
+}));
+
+// viewer
+const dlg = $('viewer'), slides = $('vSlides');
+let cur = null;
+const vids = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target; if (e.isIntersecting && e.intersectionRatio > .6) { v.play().catch(()=>{}); } else { v.pause(); }
+}), {root: slides, threshold: [0, .6, 1]});
+function count() {
+  const w = slides.clientWidth || 1, n = slides.children.length;
+  const i = Math.min(n, Math.round(slides.scrollLeft / w) + 1);
+  $('vCount').textContent = `${i} / ${n}`;
+}
+function go(d) { slides.scrollBy({left: d * slides.clientWidth, behavior: 'smooth'}); }
+function open(id) {
+  const s = byId[id]; if (!s) return;
+  const a = D.accounts[s.account] || {};
+  cur = id;
+  $('vWho').textContent = a.handle || s.account;
+  $('vWho').style.setProperty('--acc', a.accent || '#7DB8FF');
+  $('vWhen').textContent = `${kd(s.date)} · ${s.series}`;
+  $('vTitle').textContent = s.title;
+  $('vKick').textContent = s.kicker;
+  $('vCap').textContent = s.caption;
+  $('vCap').lang = a.lang || 'ko'; $('vTitle').lang = a.lang || 'ko';
+  vids.disconnect();
+  slides.replaceChildren(...s.slides.map((x, i) => {
+    const f = document.createElement('figure');
+    let m;
+    if (x.video) { m = document.createElement('video'); Object.assign(m, {src: x.video, poster: x.img, muted: true, loop: true, playsInline: true, preload: 'metadata'}); m.setAttribute('aria-label', `${i+1}장 (영상)`); vids.observe(m); }
+    else { m = document.createElement('img'); m.src = x.img; m.alt = `${s.title} ${i+1}장`; m.loading = i < 2 ? 'eager' : 'lazy'; }
+    m.width = 1080; m.height = 1350;
+    f.append(m); return f;
+  }));
+  if (!dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); } }
+  slides.scrollLeft = 0; count(); slides.focus({preventScroll: true});
+  if (location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (e) { location.hash = id; } }
+}
+function close() {
+  slides.querySelectorAll('video').forEach(v => v.pause());
+  if (dlg.open) dlg.close();
+}
+dlg.addEventListener('close', () => {
+  cur = null;
+  if (location.hash.startsWith('#p-')) { try { history.pushState(null, '', location.pathname + location.search); } catch (e) { location.hash = 'archive'; } }
+});
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-id]'); if (!t) return;
+  e.preventDefault(); open(t.dataset.id);
+});
+$('vClose').addEventListener('click', close);
+$('vPrev').addEventListener('click', () => go(-1));
+$('vNext').addEventListener('click', () => go(1));
+slides.addEventListener('scroll', () => requestAnimationFrame(count), {passive: true});
+dlg.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+});
+function route() {
+  const h = location.hash.slice(1);
+  if (byId[h]) open(h); else if (dlg.open) close();
+}
+window.gzOpen = open; window.GZ = D;
+window.addEventListener('hashchange', route);
+window.addEventListener('popstate', route);
+route();
+}
+</script>
+<script>
+{
+const D = window.GZ, open = window.gzOpen;
+const rail = document.getElementById('rail');
+const sets = D.sets.slice(0, 12);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const kd = d => { const [, m, dd] = d.split('-'); return `${+m}월 ${+dd}일`; };
+
+const items = sets.map((s, i) => {
+  const a = D.accounts[s.account] || {};
+  const el = document.createElement('a');
+  el.className = 'hang'; el.href = '#' + s.id; el.tabIndex = -1;
+  el.style.setProperty('--acc', a.accent || '#7DB8FF');
+  el.setAttribute('aria-label', `${a.handle || ''} ${kd(s.date)} ${s.title}`);
+  el.innerHTML = `<svg class="hook" viewBox="0 0 34 44" aria-hidden="true"><path d="M17 44V30c0-4 9-5 9-14a9 9 0 0 0-18 0"/></svg><span class="face"><span class="clip" aria-hidden="true"></span><img src="${esc(s.cover)}" alt="" width="540" height="675" draggable="false"></span>`;
+  rail.append(el);
+  return {el, face: el.querySelector('.face'), s, a, x: 0, v: 0, sw: 0};
+});
+const n = items.length;
+let act = 0, cam = 0, camV = 0, follow = true, W = 260, G = 90, raf = 0;
+
+function layout() {
+  W = items[0] ? items[0].el.offsetWidth : 260;
+  G = Math.max(56, W * 0.34);
+}
+function targets() {
+  const t = []; let p = 0;
+  for (let i = 0; i < n; i++) {
+    if (i) p += (i === act || i - 1 === act) ? W * 0.68 : G;
+    t.push(p);
+  }
+  return t;
+}
+function clampCam(t) { return Math.max(t[0], Math.min(t[n - 1], cam)); }
+function caption() {
+  const it = items[act]; if (!it) return;
+  document.getElementById('rcMeta').innerHTML = `<span class="who" style="--acc:${esc(it.a.accent)}">${esc(it.a.label)}</span><span class="when">${esc(kd(it.s.date))} · ${esc(it.s.series)}</span>`;
+  const h = document.getElementById('rcTitle'); h.textContent = it.s.title; h.lang = it.a.lang || 'ko';
+  items.forEach((x, i) => { x.el.classList.toggle('on', i === act); x.el.tabIndex = i === act ? 0 : -1; });
+}
+function setAct(i, f = true) {
+  i = Math.max(0, Math.min(n - 1, i));
+  if (i !== act) { act = i; caption(); }
+  if (f) follow = true;
+  kick();
+}
+function step() {
+  raf = 0;
+  const t = targets(), mid = rail.clientWidth * (rail.clientWidth < 700 ? .5 : .3 + .4 * (n > 1 ? act / (n - 1) : 0));
+  if (follow) { const goal = t[act]; camV = (camV + (goal - cam) * 0.09) * 0.72; cam += camV; if (reduce) { cam = goal; camV = 0; } }
+  let moving = Math.abs(camV) > 0.05;
+  items.forEach((it, i) => {
+    const goal = t[i] - cam + mid - W / 2;
+    if (reduce) { it.x = goal; it.v = 0; }
+    it.v = (it.v + (goal - it.x) * (0.14 - Math.min(Math.abs(i - act), 6) * 0.012)) * 0.74;
+    it.x += it.v;
+    it.sw += ((Math.max(-14, Math.min(14, -it.v * 0.9))) - it.sw) * 0.2;
+    if (reduce) it.sw = 0;
+    const ry = i === act ? 0 : (i < act ? 58 : -58);
+    const d = Math.abs(i - act);
+    it.el.style.transform = `translate3d(${it.x.toFixed(1)}px,0,0) rotate(${it.sw.toFixed(2)}deg)`;
+    it.el.style.zIndex = String(100 - d);
+    if (it.face.dataset.ry !== String(ry)) { it.face.dataset.ry = ry; it.face.style.transform = `rotateY(${ry}deg)`; }
+    it.face.style.filter = `brightness(${(1 - Math.min(d, 5) * 0.09).toFixed(2)})`;
+    if (Math.abs(it.v) > 0.05 || Math.abs(goal - it.x) > 0.3 || Math.abs(it.sw) > 0.05) moving = true;
+  });
+  if (moving) kick();
+}
+function kick() { if (!raf) raf = requestAnimationFrame(step); }
+
+function lift(i) {
+  const it = items[i]; if (!it) return;
+  it.el.classList.add('up');
+  setTimeout(() => { open(it.s.id); it.el.classList.remove('up'); }, reduce ? 0 : 260);
+}
+
+// pointer: hover turns, drag slides the rail, tap opens
+let down = null, moved = false, lastX = 0, lastT = 0, vel = 0;
+rail.addEventListener('pointerdown', e => {
+  if (e.button !== 0) return;
+  down = {x: e.clientX, cam, id: e.pointerId}; moved = false; lastX = e.clientX; lastT = performance.now(); vel = 0;
+  stopAuto();
+});
+rail.addEventListener('pointermove', e => {
+  if (down && e.pointerId === down.id) {
+    const dx = e.clientX - down.x;
+    if (!moved && Math.abs(dx) > 6) { moved = true; rail.classList.add('drag'); try { rail.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (moved) {
+      follow = false;
+      const now = performance.now(); vel = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+      const t = targets();
+      cam = Math.max(t[0] - W, Math.min(t[n - 1] + W, down.cam - dx * 1.3));
+      let best = 0, bd = 1e9; t.forEach((p, i) => { const dd = Math.abs(p - cam); if (dd < bd) { bd = dd; best = i; } });
+      if (best !== act) { act = best; caption(); }
+      kick();
+    }
+    return;
+  }
+  if (e.pointerType === 'mouse') {
+    const h = e.target.closest('.hang'); if (!h) return;
+    const i = items.findIndex(x => x.el === h);
+    if (i >= 0 && i !== act) { stopAuto(); follow = false; act = i; caption(); kick(); }
+  }
+});
+function endDrag(e) {
+  if (!down) return;
+  const wasMoved = moved; down = null; rail.classList.remove('drag');
+  if (wasMoved) {
+    const t = targets(); cam -= vel * 160;
+    cam = clampCam(t);
+    let best = 0, bd = 1e9; t.forEach((p, i) => { const dd = Math.abs(p - cam); if (dd < bd) { bd = dd; best = i; } });
+    act = -1; setAct(best);
+  }
+}
+rail.addEventListener('pointerup', endDrag);
+rail.addEventListener('pointercancel', endDrag);
+rail.addEventListener('click', e => {
+  const h = e.target.closest('.hang'); if (!h) return;
+  e.preventDefault(); e.stopPropagation();
+  if (moved) { moved = false; return; }
+  const i = items.findIndex(x => x.el === h);
+  if (i === act) lift(i); else setAct(i);
+}, true);
+rail.addEventListener('keydown', e => {
+  const k = e.key;
+  if (k === 'ArrowRight') setAct(act + 1);
+  else if (k === 'ArrowLeft') setAct(act - 1);
+  else if (k === 'Home') setAct(0);
+  else if (k === 'End') setAct(n - 1);
+  else if (k === 'Enter' || k === ' ') lift(act);
+  else return;
+  e.preventDefault(); stopAuto();
+  if (k !== 'Enter' && k !== ' ') items[act].el.focus({preventScroll: true});
+});
+document.getElementById('rcPrev').addEventListener('click', () => { stopAuto(); setAct(act - 1); });
+document.getElementById('rcNext').addEventListener('click', () => { stopAuto(); setAct(act + 1); });
+document.getElementById('rcOpen').addEventListener('click', () => lift(act));
+
+// gentle autoplay until the visitor touches the rail
+let auto = 0, seen = true;
+function stopAuto() { clearInterval(auto); auto = 0; }
+if (!reduce && n > 1) {
+  auto = setInterval(() => { if (seen && !document.hidden) setAct((act + 1) % n); }, 4200);
+  const io = new IntersectionObserver(es => { seen = es[0].isIntersecting; }); io.observe(rail);
+}
+const ro = new ResizeObserver(() => { layout(); kick(); }); ro.observe(rail);
+layout();
+const t0 = targets(); cam = t0[0];
+items.forEach((it, i) => { it.x = t0[i] - cam + rail.clientWidth * (rail.clientWidth < 700 ? .5 : .3) - W / 2; });
+caption(); kick();
+
+}
+</script>
+</body>
+</html>
