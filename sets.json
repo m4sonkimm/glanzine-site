@@ -1,5 +1,42 @@
 [
 {
+"id": "p-2026-12-24-beauty",
+"date": "2026-12-24",
+"account": "beauty",
+"series": "Market",
+"title": "올영 인기 화장품, 이제 약국에서도 팔아요",
+"kicker": "Market · 약국 화장품",
+"caption": "올리브영에서 잘 팔리던 화장품이 이제 약국 진열대에도 올라가요.\n\n📍 무슨 일?\n코스알엑스가 12월 21일부터 명동·성수·강남·홍대와 부산·제주 약국에 제품을 넣기 시작했어요. 내년 상반기까지 150곳으로 늘린대요. 메디큐브를 파는 약국도 이달 전국 100곳이 돼요.\n\n📍 숫자로 보면\n외국인이 국내 약국에서 쓴 돈은 올해 1~10월에만 2,668억 원이에요. 작년 1년(1,414억 원)의 1.9배예요. 약국 입장에선 일반의약품 마진이 9~15%인데 약국 전용 더마 화장품은 30~40%라 반가운 손님이에요.\n\n📍 가격은?\n12월 23일 명동에서 보니 코스알엑스 세럼은 약국이 4,300원 쌌고, 메디큐브 크림은 구성품 붙은 올영 기획상품이 6,200원 쌌어요.\n\n여러분 브랜드는 약국 채널, 들어갈 생각 있어요?\n\n#약국화장품 #코스알엑스 #메디큐브 #올리브영 #글랜진뷰티",
+"cover": "sets/2026-12-24/beauty/cover-540.jpg",
+"slides": [
+{
+"img": "sets/2026-12-24/beauty/01.jpg"
+},
+{
+"img": "sets/2026-12-24/beauty/02.jpg"
+},
+{
+"img": "sets/2026-12-24/beauty/03.jpg"
+},
+{
+"img": "sets/2026-12-24/beauty/04.jpg"
+},
+{
+"img": "sets/2026-12-24/beauty/05.jpg"
+},
+{
+"img": "sets/2026-12-24/beauty/06.jpg"
+},
+{
+"img": "sets/2026-12-24/beauty/07.jpg"
+}
+],
+"hang": {
+"front": "sets/2026-12-24/beauty/hang-front.webp",
+"back": "sets/2026-12-24/beauty/hang-back.webp"
+}
+},
+{
 "id": "p-2026-12-22-beauty",
 "date": "2026-12-22",
 "account": "beauty",
@@ -451,11 +488,7 @@
 {
 "img": "sets/2026-12-15/earnings/07.jpg"
 }
-],
-"hang": {
-"front": "sets/2026-12-15/earnings/hang-front.webp",
-"back": "sets/2026-12-15/earnings/hang-back.webp"
-}
+]
 },
 {
 "id": "r-2026-12-15-earnings",
