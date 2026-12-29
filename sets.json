@@ -1,5 +1,79 @@
 [
 {
+"id": "p-2026-12-29-glanzine",
+"date": "2026-12-29",
+"account": "glanzine",
+"series": "Viral",
+"title": "편집도 출연자도 없이 순수체급으로 매출 +71.5%",
+"kicker": "Viral · 이삭토스트",
+"caption": "이삭토스트 4년 차 알바생 이순채 씨가 올린 15분짜리 1인칭 영상, 보셨어요? 철판 앞에서 계란 붓고 햄 굽는 장면만 나오는데 한 달 만에 2,760만 회가 봤어요.\n\n이게 실제 매출로 찍혔어요. 한국신용데이터가 이삭토스트 250곳 카드 매출을 봤더니 12월 셋째 주 매장당 매출이 10월 마지막 주보다 71.5% 늘었어요. 같은 기간 다른 샌드위치·토스트 가게는 1.3% 줄었고요.\n\n식빵을 대는 롯데웰푸드 공급량도 20%대 늘었고, 본사는 이순채 씨에게 포상금 500만 원을 줬어요. 이름만 같은 이삭엔지니어링 주가가 장중 29.9%까지 뛴 건 덤이에요.\n\n회사 광고가 아니라 알바생 영상이 통한 이유, 뭐라고 보세요?\n\n출처: YTN·톱스타뉴스·TV조선(2026.12.27~28), 한국신용데이터·롯데웰푸드\n\n#이삭토스트 #이순채 #바이럴마케팅 #프랜차이즈 #글랜진",
+"cover": "sets/2026-12-29/glanzine/cover-540.jpg",
+"slides": [
+{
+"img": "sets/2026-12-29/glanzine/01.jpg"
+},
+{
+"img": "sets/2026-12-29/glanzine/02.jpg"
+},
+{
+"img": "sets/2026-12-29/glanzine/03.jpg"
+},
+{
+"img": "sets/2026-12-29/glanzine/04.jpg"
+},
+{
+"img": "sets/2026-12-29/glanzine/05.jpg"
+},
+{
+"img": "sets/2026-12-29/glanzine/06.jpg"
+},
+{
+"img": "sets/2026-12-29/glanzine/07.jpg"
+}
+],
+"hang": {
+"front": "sets/2026-12-29/glanzine/hang-front.webp",
+"back": "sets/2026-12-29/glanzine/hang-back.webp"
+}
+},
+{
+"id": "p-2026-12-29-beauty",
+"date": "2026-12-29",
+"account": "beauty",
+"series": "Market",
+"title": "일본 뷰티지가 뽑은 1위 메디힐 패드 4,800만 개",
+"kicker": "Market · 메디힐 토너패드",
+"caption": "메디힐 마데카소사이드 패드가 일본 미용지 비테키의 '2026 한국 베스트 코스메'에서 토너패드 1위를 했어요. 작년 보체(VoCE)에 이어 2년 연속 일본 미용지 1위예요.\n\n📍 숫자로 보면\n토너패드 시리즈는 2021년부터 국내외 어워드에서 113관왕, 리필을 포함한 누적 판매는 4,800만 개예요. 라인업은 7종이고요.\n\n📍 1위 제품은\n순도 98% 마데카소사이드에 82㎜ 네모 패드라 관자놀이와 눈 밑까지 덮어요. 일본에선 100매 2,860엔이에요.\n\n📍 그다음은\n8월 일본에 낸 PDRN 더마 세럼도 4개월 만에 립스 어워즈 1위를 했어요. 시부야 팝업에선 산 사람 모두에게 패드 샘플을 줬고요. 2025년 일본 스킨케어 매출은 404% 늘었어요.\n\n마스크팩으로 알던 브랜드를 패드로 다시 산 적 있어요?\n\n출처: 더구루(2026.12.24·12.15·12.11)\n\n#메디힐 #토너패드 #마데카소사이드패드 #일본뷰티 #글랜진뷰티",
+"cover": "sets/2026-12-29/beauty/cover-540.jpg",
+"slides": [
+{
+"img": "sets/2026-12-29/beauty/01.jpg"
+},
+{
+"img": "sets/2026-12-29/beauty/02.jpg"
+},
+{
+"img": "sets/2026-12-29/beauty/03.jpg"
+},
+{
+"img": "sets/2026-12-29/beauty/04.jpg"
+},
+{
+"img": "sets/2026-12-29/beauty/05.jpg"
+},
+{
+"img": "sets/2026-12-29/beauty/06.jpg"
+},
+{
+"img": "sets/2026-12-29/beauty/07.jpg"
+}
+],
+"hang": {
+"front": "sets/2026-12-29/beauty/hang-front.webp",
+"back": "sets/2026-12-29/beauty/hang-back.webp"
+}
+},
+{
 "id": "p-2026-12-24-beauty",
 "date": "2026-12-24",
 "account": "beauty",
@@ -382,11 +456,7 @@
 {
 "img": "sets/2026-12-15/glanzine/07.jpg"
 }
-],
-"hang": {
-"front": "sets/2026-12-15/glanzine/hang-front.webp",
-"back": "sets/2026-12-15/glanzine/hang-back.webp"
-}
+]
 },
 {
 "id": "r-2026-12-15-glanzine",
@@ -435,11 +505,7 @@
 {
 "img": "sets/2026-12-15/beauty/07.jpg"
 }
-],
-"hang": {
-"front": "sets/2026-12-15/beauty/hang-front.webp",
-"back": "sets/2026-12-15/beauty/hang-back.webp"
-}
+]
 },
 {
 "id": "r-2026-12-15-beauty",
