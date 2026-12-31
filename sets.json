@@ -1,5 +1,119 @@
 [
 {
+"id": "p-2026-12-31-glanzine",
+"date": "2026-12-31",
+"account": "glanzine",
+"series": "The Case",
+"title": "고양이 밴드 CM송에 조회수 난리도 아니야~ 1,000만 뷰",
+"kicker": "새마을금고 · MG새마을금고양",
+"caption": "새마을금고 광고에 기타 치는 고양이들이 나와요. 그 청년편 조회수가 1,000만 회를 넘었어요.\n\n📍 무슨 광고?\nAI로 만든 고양이 밴드가 'MG새마을금고양'을 불러요. 가치를 고양(高揚)시키는 금융이라는 말에 고양이를 붙인 말장난이에요.\n\n📍 숫자로 보면\n5월에 나온 청년편이 1,000만 회, 6월 사회편이 734만 회예요. 작년 연말 새 캐릭터 광고 '새마을에 어서오새'는 1,373만 회였고요. 중앙회는 1,000만 회 넘은 영상이 이걸로 5개가 됐다고 했어요.\n\n📍 뭘 담았나?\n청년편은 고립·은둔 청년 지원, 농촌 청년 커뮤니티, 로컬푸드 창업 지원 이야기를 담았어요.\n\n고양이 밴드랑 작년 새 캐릭터, 어느 쪽이 더 기억에 남으세요?\n\n출처: 새마을금고중앙회 발표(열린뉴스통신, 2026.12.30), 유튜브 조회수 12.31 확인\n\n#새마을금고 #MG새마을금고양 #광고 #마케팅 #글랜진",
+"cover": "sets/2026-12-31/glanzine/cover-540.jpg",
+"slides": [
+{
+"img": "sets/2026-12-31/glanzine/01.jpg"
+},
+{
+"img": "sets/2026-12-31/glanzine/02.jpg"
+},
+{
+"img": "sets/2026-12-31/glanzine/03.jpg"
+},
+{
+"img": "sets/2026-12-31/glanzine/04.jpg"
+},
+{
+"img": "sets/2026-12-31/glanzine/05.jpg"
+},
+{
+"img": "sets/2026-12-31/glanzine/06.jpg"
+},
+{
+"img": "sets/2026-12-31/glanzine/07.jpg"
+}
+],
+"hang": {
+"front": "sets/2026-12-31/glanzine/hang-front.webp",
+"back": "sets/2026-12-31/glanzine/hang-back.webp"
+}
+},
+{
+"id": "p-2026-12-31-beauty",
+"date": "2026-12-31",
+"account": "beauty",
+"series": "The Brief",
+"title": "\"43% 할인\"의 정가, 판 적 없는 가격이었어요",
+"kicker": "공정위 · 뷰티 6개사 할인율 부풀리기",
+"caption": "'43% 할인' 옆에 그어진 정가 5만 9,800원, 실제로 판 적이 없는 가격이었어요.\n\n📍 무슨 일?\n공정위가 할인 전 가격을 부풀린 뷰티 6개사에 과징금 15억 8,000만 원을 매겼어요. 달바글로벌, 엘오케이(닥터지), 글로비언트(뷰앤디), 동국제약, 제이에이치와이그룹(공스킨), 에프앤코(바닐라코)예요.\n\n📍 숫자로 보면\n길게는 5년 6개월, 합쳐서 1만 2,111개 품목이에요. 과징금은 달바글로벌이 6억 4,700만 원으로 가장 많아요.\n\n📍 기준은?\n할인 전 가격은 최근 20일 정도 실제로 판 가격, 그 사이 값이 바뀌었으면 가장 낮은 가격이에요. 끝나도 같은 값에 파는 '타임특가'도 거짓 광고로 봤어요.\n\n여러분 몰의 정가 표시, 마지막으로 점검한 게 언제인가요?\n\n출처: 공정거래위원회 발표(2026.12.30, 뉴시안·비즈니스포스트)\n\n#공정위 #할인율 #자사몰 #뷰티마케팅 #글랜진뷰티",
+"cover": "sets/2026-12-31/beauty/cover-540.jpg",
+"slides": [
+{
+"img": "sets/2026-12-31/beauty/01.jpg"
+},
+{
+"img": "sets/2026-12-31/beauty/02.jpg"
+},
+{
+"img": "sets/2026-12-31/beauty/03.jpg"
+},
+{
+"img": "sets/2026-12-31/beauty/04.jpg"
+},
+{
+"img": "sets/2026-12-31/beauty/05.jpg"
+},
+{
+"img": "sets/2026-12-31/beauty/06.jpg"
+},
+{
+"img": "sets/2026-12-31/beauty/07.jpg"
+},
+{
+"img": "sets/2026-12-31/beauty/08.jpg"
+}
+],
+"hang": {
+"front": "sets/2026-12-31/beauty/hang-front.webp",
+"back": "sets/2026-12-31/beauty/hang-back.webp"
+}
+},
+{
+"id": "p-2026-12-31-earnings",
+"date": "2026-12-31",
+"account": "earnings",
+"series": "The Ledger",
+"title": "Apple kept $136.1B. The other four: $61.5B",
+"kicker": "Apple · Free cash flow",
+"caption": "Apple generated $136.1B in free cash flow last fiscal year. Microsoft, Meta, Alphabet and Amazon together made $61.5B.\n\nThe difference is spending. Over the 12 months to September the four put about $615B into property and equipment, mostly AI datacenters. Amazon alone spent $215.2B and ended up with negative free cash flow (−$46.9B). Apple spent $9.0B, down from $12.7B the year before.\n\nApple's operating cash flow rose to $145.1B, so free cash flow grew 38%.\n\nWho do you think gets paid back first: the builders or the one that didn't build?\n\nSource: company 10-K and 10-Q filings (SEC). Free cash flow = operating cash flow minus capex. Not investment advice.\n\n#Apple #AAPL #earnings #AI #glanzine",
+"cover": "sets/2026-12-31/earnings/cover-540.jpg",
+"slides": [
+{
+"img": "sets/2026-12-31/earnings/01.jpg"
+},
+{
+"img": "sets/2026-12-31/earnings/02.jpg"
+},
+{
+"img": "sets/2026-12-31/earnings/03.jpg"
+},
+{
+"img": "sets/2026-12-31/earnings/04.jpg"
+},
+{
+"img": "sets/2026-12-31/earnings/05.jpg"
+},
+{
+"img": "sets/2026-12-31/earnings/06.jpg"
+},
+{
+"img": "sets/2026-12-31/earnings/07.jpg"
+}
+],
+"hang": {
+"front": "sets/2026-12-31/earnings/hang-front.webp",
+"back": "sets/2026-12-31/earnings/hang-back.webp"
+}
+},
+{
 "id": "r-2026-12-29-earnings",
 "date": "2026-12-29",
 "account": "earnings",
@@ -489,11 +603,7 @@
 {
 "img": "sets/2026-12-16/glanzine/07.jpg"
 }
-],
-"hang": {
-"front": "sets/2026-12-16/glanzine/hang-front.webp",
-"back": "sets/2026-12-16/glanzine/hang-back.webp"
-}
+]
 },
 {
 "id": "r-2026-12-16-glanzine",
@@ -542,11 +652,7 @@
 {
 "img": "sets/2026-12-16/beauty/07.jpg"
 }
-],
-"hang": {
-"front": "sets/2026-12-16/beauty/hang-front.webp",
-"back": "sets/2026-12-16/beauty/hang-back.webp"
-}
+]
 },
 {
 "id": "r-2026-12-16-beauty",
@@ -599,11 +705,7 @@
 {
 "img": "sets/2026-12-16/earnings/08.jpg"
 }
-],
-"hang": {
-"front": "sets/2026-12-16/earnings/hang-front.webp",
-"back": "sets/2026-12-16/earnings/hang-back.webp"
-}
+]
 },
 {
 "id": "r-2026-12-16-earnings",
